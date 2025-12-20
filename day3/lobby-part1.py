@@ -25,13 +25,13 @@ for bank in banks:
         # Base case indicating we we passed all batteries
         if current_index >= batteries_count:
             break
-        # Update tens digits to get max jolts
+        # Update tens digit to get max jolts
         while (bank[current_index] > bank[tens_index] and
                current_index != batteries_count - 1):
             tens_index = current_index
             current_index += 1
             ones_index = current_index
-        # Update ones digits to get max jolts
+        # Update ones digit to get max jolts
         if bank[current_index] > bank[ones_index]:
             ones_index = current_index
 
