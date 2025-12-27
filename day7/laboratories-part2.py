@@ -1,61 +1,64 @@
+
 """
---- Day 6: Trash Compactor ---
-https://adventofcode.com/2025/day/6
+--- Day 7: Laboratories ---
+https://adventofcode.com/2025/day/7
 """
 
 
 # Get the input
 # Input are unique for each users
-with open("day6/input.txt") as file:
+with open("day7/input.txt") as file:
     lines = file.read().splitlines()
 
 
+# lines = [
+# ".......S.......",
+# ".......|.......",
+# "......|^|......",
+# "......|.|......",
+# ".....|^|^|.....",
+# ".....|.|.|.....",
+# "....|^|^|^|....",
+# "....|.|.|.|....",
+# "...|^|^|||^|...",
+# "...|.|.|||.|...",
+# "..|^|^|||^|^|..",
+# "..|.|.|||.|.|..",
+# ".|^|||^||.||^|.",
+# ".|.|||.||.||.|.",
+# "|^|^|^|^|^|||^|",
+# "|.|.|.|.|.|||.|",
+#         ]
+
+
 # Solution
-# Find the maximum width
-max_width = max(len(line) for line in lines)
-# Pad all lines to the same width
-padded_lines = [line.ljust(max_width) for line in lines]
+for idx, char in enumerate(lines[0]):
+    if char == "S":
+        start_col = idx
+        break
 
-all_results = 0
-col = 0
+height = len(lines)
+width = len(lines[0])
+mem = {}
 
-while col < max_width:
-    # Check if this is a separator column (all spaces)
-    if all(padded_lines[row][col] == ' ' for row in range(len(padded_lines))):
-        col += 1
-        continue
+def dfs(row, col):
+    if (row, col) in mem:
+        return mem[(row, col)]
+    if row >= height:
+        return 1
+    if col < 0 or col >= width:
+        return 0
 
-    # Find the extent of this problem (until next separator or end)
-    problem_end = col
-    while problem_end < max_width:
-        if all(padded_lines[row][problem_end] == ' ' for row in range(len(padded_lines))):
-            break
-        problem_end += 1
+    if lines[row][col] != "^":
+        result = dfs(row + 1, col)
+    else:
+        left_possibilities = dfs(row + 1, col - 1)
+        right_possibilities = dfs(row + 1, col + 1)
+        result = left_possibilities + right_possibilities
 
-    # Get operator from last row
-    operator = padded_lines[-1][col]
+    mem[(row, col)] = result
+    return result
 
-    # Extract numbers reading RIGHT-TO-LEFT through character positions
-    numbers = []
-    for char_pos in range(problem_end - 1, col - 1, -1):
-        number_str = ""
-        for row in range(len(padded_lines) - 1):  # Exclude operator row
-            char = padded_lines[row][char_pos]
-            if char != ' ':
-                number_str += char
-        if number_str:
-            numbers.append(int(number_str))
-
-    # Calculate result
-    result = 0 if operator == "+" else 1
-    for num in numbers:
-        if operator == "+":
-            result += num
-        else:
-            result *= num
-
-    all_results += result
-    col = problem_end
-
-print(all_results)
+res = dfs(1, start_col)
+print(res)
 
