@@ -49,7 +49,7 @@ class UnionFind:
         root2 = self.find(idx2)
 
         if root1 == root2:
-            return False
+            return
 
         if self.rank[root1] < self.rank[root2]:
             self.parent[root1] = root2
@@ -61,8 +61,6 @@ class UnionFind:
             self.parent[root2] = root1
             self.size[root1] += self.size[root2]
             self.rank[root1] += 1
-
-        return True
 
     def get_component_sizes(self):
         component_sizes = {}
