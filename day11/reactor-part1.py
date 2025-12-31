@@ -45,6 +45,7 @@ def dfs(device: str):
     for output in devices_by_outputs[device]:
         output_reached_count += dfs(output)
 
+    mem[device] = output_reached_count
     return output_reached_count
 
 
