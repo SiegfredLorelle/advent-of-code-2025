@@ -114,4 +114,3 @@ for row_idx, row in enumerate(grid):
 
 print(squares_count)
 
-
